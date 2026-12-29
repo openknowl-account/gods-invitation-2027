@@ -1,15 +1,15 @@
 (() => {
   const cfg = window.INVITATION_CONFIG || { appsScriptUrl: "", departmentGroups: {} };
   const $ = (id) => document.getElementById(id);
-  const screens = ["welcome", "profile", "letter", "review", "complete"];
-  const stepLabels = { welcome: "WELCOME", profile: "01 / PROFILE", letter: "02 / LETTER", review: "03 / REVIEW", complete: "SENT" };
+  const screens = ["welcome", "gods-letter", "profile", "letter", "review", "complete"];
+  const stepLabels = { welcome: "WELCOME", "gods-letter": "01 / INVITATION", profile: "01 / PROFILE", letter: "02 / LETTER", review: "03 / REVIEW", complete: "SENT" };
   const data = { name: "", cohort: "", department: "", group: "", smallGroup: "", letter: "" };
   let current = "welcome";
 
   function show(name) {
     current = name;
     screens.forEach((s) => $("screen-" + s).classList.toggle("active", s === name));
-    const pct = ({ welcome: 0, profile: 33, letter: 66, review: 88, complete: 100 })[name];
+    const pct = ({ welcome: 0, "gods-letter": 20, profile: 40, letter: 68, review: 88, complete: 100 })[name];
     $("progressFill").style.width = pct + "%";
     $("progressText").textContent = stepLabels[name];
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -72,8 +72,9 @@
   openSeal?.addEventListener("click", openPhysicalEnvelope);
   continueEnvelope?.addEventListener("click", () => {
     if (!envelopeOpened) { openPhysicalEnvelope(); return; }
-    show("profile");
+    show("gods-letter");
   });
+  $("continueFromGodLetter")?.addEventListener("click", () => show("profile"));
   document.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", () => show(b.dataset.back)));
 
   $("profileForm").addEventListener("submit", (e) => {
