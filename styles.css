@@ -223,3 +223,24 @@ button { -webkit-tap-highlight-color: transparent; }
 .envelope-wax{position:absolute;z-index:4;left:calc(50% - 19px);top:57px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff0d1;font-size:15px;background:radial-gradient(circle at 35% 28%,#d9b36c,#986b34 72%);border:2px solid #e4c994;box-shadow:0 3px 9px #53391e66,inset 0 0 0 2px #a77b43}
 .envelope-hint{position:relative;z-index:5;margin:18px 0 0;color:#e4d5b8;font:13px 'Gowun Batang',serif}
 @media(max-width:420px){.love-envelope-scene{height:250px}.love-envelope{width:82%}.envelope-insert strong{font-size:18px}}
+
+/* Envelope opening sequence · Interactive Love Letter */
+.love-envelope-scene{perspective:900px;isolation:isolate}
+.love-envelope{transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.envelope-flap{transform-origin:50% 0%;transform:rotateX(0deg);backface-visibility:visible;transition:transform .85s cubic-bezier(.2,.7,.2,1);z-index:5}
+.envelope-insert{transition:transform .9s .28s cubic-bezier(.2,.7,.2,1),opacity .5s .25s;transform:translateY(0);opacity:1}
+.envelope-wax{transition:transform .45s,opacity .35s;transform-origin:center}
+.love-envelope-scene.is-opening .envelope-flap{transform:rotateX(180deg)}
+.love-envelope-scene.is-opening .envelope-wax{transform:scale(.2) rotate(25deg);opacity:0}
+.love-envelope-scene.is-opening .envelope-insert{transform:translateY(-75px) scale(1.04);opacity:0}
+.love-envelope-scene.is-opening .love-envelope{transform:translateY(8px) scale(1.035)}
+.love-envelope-scene.is-opening .envelope-hint{opacity:0;transition:opacity .2s}
+#screen-welcome .primary-button{position:relative;overflow:hidden}
+#screen-welcome .primary-button:after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent)}
+#screen-welcome .primary-button:hover:after{transform:translateX(110%);transition:transform .8s}
+#screen-complete .sent-envelope{perspective:700px}
+#screen-complete .sent-envelope .envelope-flap{transform-origin:50% 0%;animation:sealClose .75s .35s both}
+#screen-complete .sent-envelope .wax-seal{animation:sealStamp .45s 1s both}
+@keyframes sealClose{0%{transform:rotateX(180deg)}100%{transform:rotateX(0)}}
+@keyframes sealStamp{0%{opacity:0;transform:scale(1.8)}75%{opacity:1;transform:scale(.88)}100%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.love-envelope-scene *,.sent-envelope *{animation:none!important;transition:none!important}}
