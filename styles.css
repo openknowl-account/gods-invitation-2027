@@ -34,3 +34,24 @@ button,input,select,textarea{font:inherit}button{-webkit-tap-highlight-color:tra
 @media(min-width:760px){.app-shell{min-height:calc(100vh - 48px)}.screen#screen-complete{padding-top:60px}}
 @media(max-width:520px){.app-shell{margin:0 auto;padding:20px 18px 24px}.topbar{margin-bottom:34px}.hero-art{height:310px}.hero-photo{object-position:center center}.photo-instruction{bottom:13px;font-size:12px}.field-row{gap:8px}.year-field{width:88px;flex-basis:88px}.section-heading h2{font-size:27px}.letter-paper{padding:24px 16px 16px}.letter-footer{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Real 3D paper envelope: layered paper, hinged flap, invitation card and wax seal */
+.love-envelope-scene{isolation:isolate}
+.physical-envelope{position:absolute;z-index:3;left:50%;top:54%;width:min(64%,390px);height:42%;min-height:150px;max-height:218px;transform:translate(-50%,-42%);transform-style:preserve-3d;perspective:1100px;filter:drop-shadow(0 24px 20px rgba(48,34,18,.28));pointer-events:none}
+.envelope-shadow{position:absolute;left:4%;right:4%;bottom:-8%;height:24%;border-radius:50%;background:rgba(48,33,16,.28);filter:blur(18px);transform:translateZ(-18px)}
+.invitation-card{position:absolute;z-index:1;left:8%;right:8%;top:3%;height:91%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(7px,1.5vw,13px);padding:12px;background:linear-gradient(135deg,#fffdf5,#eadfc9);border:1px solid #cbb994;box-shadow:0 5px 16px rgba(53,37,19,.18);transform:translate3d(0,31%,0) rotate(-1deg);transition:transform 1.35s .45s cubic-bezier(.2,.72,.2,1);color:#59452d}
+.invitation-card:before{content:"";position:absolute;inset:6px;border:1px solid rgba(161,128,77,.35)}
+.invitation-card span{font:600 clamp(7px,1vw,10px) 'EB Garamond',serif;letter-spacing:2.4px}
+.invitation-card strong{font:700 clamp(17px,3.2vw,27px) 'Gowun Batang',serif}
+.invitation-card small{font:9px 'EB Garamond',serif;letter-spacing:1.2px;color:#9a7b4d}
+.envelope-pocket{position:absolute;z-index:3;inset:22% 0 0;background:linear-gradient(145deg,#ead9b7 0%,#d6bd91 48%,#c7aa79 100%);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border:1px solid rgba(133,101,57,.48);box-shadow:inset 0 2px 4px rgba(255,255,255,.5)}
+.envelope-pocket:after{content:"";position:absolute;inset:0;background:linear-gradient(25deg,rgba(255,255,255,.2),transparent 45%,rgba(116,82,42,.12));}
+.envelope-flap{position:absolute;z-index:4;left:0;right:0;top:0;height:66%;background:linear-gradient(160deg,#f2e4c7,#d9c092);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0%;transform:rotateX(0deg);backface-visibility:visible;transition:transform 1.05s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 5px 4px rgba(75,53,26,.16))}
+.wax-seal{position:absolute;z-index:5;left:50%;top:48%;width:clamp(34px,5vw,48px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 27%,#7d945c,#334b2b 58%,#1d2e1b 100%);border:2px solid #b99b61;box-shadow:0 3px 8px rgba(34,25,13,.4),inset 0 1px 3px rgba(255,255,255,.35);color:#f0dfb7;font:18px 'EB Garamond',serif;transform:translate(-50%,-50%);transition:transform .5s,opacity .35s}
+.wax-seal:after{content:"";position:absolute;inset:4px;border:1px solid rgba(231,211,164,.65);border-radius:50%}
+.love-envelope-scene.is-opening .envelope-flap{transform:rotateX(-176deg)}
+.love-envelope-scene.is-opening .invitation-card{transform:translate3d(0,-43%,24px) rotate(-1deg)}
+.love-envelope-scene.is-opening .wax-seal{opacity:0;transform:translate(-50%,-50%) scale(1.65) rotate(18deg)}
+.love-envelope-scene.is-opening .envelope-pocket{filter:brightness(1.06)}
+@media(max-width:520px){.physical-envelope{width:72%;height:39%;top:53%;}.invitation-card{gap:7px}.invitation-card small{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.envelope-flap,.invitation-card,.wax-seal,.hero-photo{transition:none!important}.love-envelope-scene.is-opening .envelope-flap{transform:rotateX(-176deg)}.love-envelope-scene.is-opening .invitation-card{transform:translate3d(0,-43%,24px) rotate(-1deg)}}
