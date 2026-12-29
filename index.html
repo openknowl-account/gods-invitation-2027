@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Gowun+Batang:wght@400;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261229-photoreal-4">
+  <link rel="stylesheet" href="styles.css?v=20261229-invoria-5">
 </head>
 <body>
   <main class="app-shell">
@@ -31,14 +31,24 @@
         <p class="invitation-verse">“내가 천국 열쇠를 네게 주리니”</p>
         <p class="welcome-message">사랑하는 나의 자녀에게,<br>너를 예배의 자리로, 훈련의 자리로 초청한다.<br>이 초청에 너의 믿음으로 응답하겠니?</p>
       </div>
-      <div class="hero-art love-envelope-scene" role="img" aria-label="실제 종이 질감의 크림색 봉투와 초청장, 녹색 밀랍 봉인, 황동 열쇠">
-        <img class="hero-photo" src="assets/invitation-stilllife.png" alt="린넨 천 위의 크림색 초청장 봉투와 녹색 밀랍 봉인, 황동 열쇠">
+      <div class="hero-art love-envelope-scene" id="envelopeScene">
+        <img class="hero-photo" src="assets/invitation-stilllife.png" alt="린넨 위에 놓인 크림색 편지지와 초청장 소품">
         <div class="photo-vignette"></div>
         <div class="scene-caption">A LETTER FROM GOD · SEALED WITH LOVE</div>
-        <div class="photo-instruction">봉인을 풀고, 당신에게 온 편지를 열어보세요</div>
+        <div class="envelope-stage" aria-label="봉인을 눌러 실제 종이 봉투를 열어보세요">
+          <div class="envelope-object" id="envelopeObject">
+            <div class="env-shadow"></div>
+            <div class="env-back"></div>
+            <div class="env-letter" id="envelopeLetter"><span>A LETTER FROM GOD</span><strong>하나님의 초청장</strong><small>KEYS TO HEAVEN · 2027</small></div>
+            <div class="env-pocket"><i></i><b></b></div>
+            <div class="env-flap" id="envelopeFlap"></div>
+            <button class="env-seal" id="openSeal" type="button" aria-label="밀랍 봉인 열기"><span>✦</span></button>
+          </div>
+        </div>
+        <div class="photo-instruction" id="envelopeHint">밀랍 봉인을 눌러 편지를 열어보세요</div>
         <div class="photo-glint"></div>
       </div>
-      <button class="primary-button" data-next="profile">봉투를 열어 초청장 읽기 <span>→</span></button>
+      <button class="primary-button" id="continueFromEnvelope" disabled>초청장 열리는 중… <span>→</span></button>
       <p class="micro-note">YOUR JOURNEY BEGINS WITH AN ANSWER</p>
     </section>
 
@@ -123,6 +133,6 @@
     "기타": {}
   }
 };</script>
-  <script src="app.js?v=20261229-photographic-2"></script>
+  <script src="app.js?v=20261229-invoria-5"></script>
 </body>
 </html>
