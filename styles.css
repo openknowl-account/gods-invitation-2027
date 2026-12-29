@@ -91,3 +91,47 @@ button,input,select,textarea{font:inherit}button{-webkit-tap-highlight-color:tra
 .god-letter-scripture{text-align:right;font:11px 'EB Garamond',serif;letter-spacing:1px;color:#9c8055;margin:10px 0 0}
 .god-letter-note{text-align:center;font:12px 'Gowun Batang',serif;color:#887458;margin:24px 0 18px}
 @media(max-width:520px){.god-letter-sheet{padding:27px 20px 29px}.god-letter-body p{margin-bottom:18px}.god-letter-body p:nth-child(3){padding-left:12px}}
+
+
+/* Final tactile-photo direction: no vector envelope overlays. The photographed stationery remains the subject. */
+.hero-art.love-envelope-scene{
+  overflow:hidden;
+  isolation:isolate;
+  background:#d6c4a5;
+  box-shadow:0 30px 72px rgba(52,36,18,.28), inset 0 0 0 1px rgba(255,255,255,.75);
+}
+.hero-art.love-envelope-scene:after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:linear-gradient(180deg,rgba(255,250,239,.08),transparent 38%,rgba(42,29,16,.10));
+  opacity:.75;transition:opacity 1s ease;
+}
+.hero-photo{
+  transform:scale(1.01);
+  transform-origin:50% 52%;
+  transition:transform 3.1s cubic-bezier(.16,.72,.18,1),filter 2.5s ease;
+  filter:saturate(.94) contrast(1.03);
+}
+.love-envelope-scene.is-opening .hero-photo{
+  transform:scale(1.48) translate3d(0,-4.5%,0);
+  filter:saturate(1.04) contrast(1.07) brightness(1.08);
+}
+.love-envelope-scene.is-opening:after{opacity:.25}
+.love-envelope-scene.is-opening{
+  animation:photographicReveal 2.9s cubic-bezier(.16,.72,.18,1) both;
+}
+@keyframes photographicReveal{
+  0%{transform:perspective(1400px) translateY(0) rotateX(0) scale(1)}
+  22%{transform:perspective(1400px) translateY(-5px) rotateX(-1.1deg) scale(1.006)}
+  68%{transform:perspective(1400px) translateY(-8px) rotateX(.4deg) scale(1.012)}
+  100%{transform:perspective(1400px) translateY(-2px) rotateX(0) scale(1)}
+}
+.love-envelope-scene.is-opening .photo-glint{
+  opacity:1;animation:photoSweep 2.15s .2s ease-in-out both;
+}
+.photo-instruction{transition:opacity .45s ease}
+.love-envelope-scene.is-opening .photo-instruction{opacity:0}
+#continueFromEnvelope{min-height:62px;letter-spacing:1.1px}
+#screen-gods-letter .god-letter-sheet{box-shadow:0 32px 80px rgba(56,39,20,.27),inset 0 0 0 7px rgba(255,255,255,.42)}
+@media(prefers-reduced-motion:reduce){
+ .love-envelope-scene.is-opening,.love-envelope-scene.is-opening .hero-photo{animation:none;transition:none}
+}
