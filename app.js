@@ -52,14 +52,21 @@
   });
 
   const envelopeObject = $("envelopeObject");
+  const heroPhoto = document.querySelector("#envelopeScene .hero-photo");
+  const stillPhoto = heroPhoto?.getAttribute("src") || "assets/invitation-stilllife.png";
   const openSeal = $("openSeal");
   const continueEnvelope = $("continueFromEnvelope");
   let envelopeOpened = false;
   function openPhysicalEnvelope() {
     if (envelopeOpened) return;
     envelopeOpened = true;
-    // The photographed envelope is the visual; do not draw a flat CSS envelope over it.
+    // Replace the still photograph with a photographic frame-by-frame envelope-opening GIF.
     $("envelopeScene").classList.add("is-opening");
+    if (heroPhoto) {
+      heroPhoto.src = "assets/envelope-opening.gif";
+      heroPhoto.alt = "실물 편지봉투의 봉인이 풀리고 덮개가 열리며 편지가 드러나는 장면";
+      heroPhoto.onerror = () => { heroPhoto.src = stillPhoto; };
+    }
     $("envelopeHint").textContent = "초청장이 모습을 드러냅니다";
     if (openSeal) openSeal.disabled = true;
     continueEnvelope.disabled = true;
