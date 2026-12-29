@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Gowun+Batang:wght@400;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261229-invoria-5">
+  <link rel="stylesheet" href="styles.css?v=20261229-letter-reveal-6">
 </head>
 <body>
   <main class="app-shell">
@@ -35,21 +35,31 @@
         <img class="hero-photo" src="assets/invitation-stilllife.png" alt="린넨 위에 놓인 크림색 편지지와 초청장 소품">
         <div class="photo-vignette"></div>
         <div class="scene-caption">A LETTER FROM GOD · SEALED WITH LOVE</div>
-        <div class="envelope-stage" aria-label="봉인을 눌러 실제 종이 봉투를 열어보세요">
-          <div class="envelope-object" id="envelopeObject">
-            <div class="env-shadow"></div>
-            <div class="env-back"></div>
-            <div class="env-letter" id="envelopeLetter"><span>A LETTER FROM GOD</span><strong>하나님의 초청장</strong><small>KEYS TO HEAVEN · 2027</small></div>
-            <div class="env-pocket"><i></i><b></b></div>
-            <div class="env-flap" id="envelopeFlap"></div>
-            <button class="env-seal" id="openSeal" type="button" aria-label="밀랍 봉인 열기"><span>✦</span></button>
-          </div>
-        </div>
         <div class="photo-instruction" id="envelopeHint">밀랍 봉인을 눌러 편지를 열어보세요</div>
         <div class="photo-glint"></div>
       </div>
-      <button class="primary-button" id="continueFromEnvelope" disabled>초청장 열리는 중… <span>→</span></button>
+      <button class="primary-button" id="continueFromEnvelope" disabled>편지 열어보기 <span>→</span></button>
       <p class="micro-note">YOUR JOURNEY BEGINS WITH AN ANSWER</p>
+    </section>
+
+    <section class="screen" id="screen-gods-letter" aria-labelledby="godsLetterTitle">
+      <div class="god-letter-sheet">
+        <p class="god-letter-kicker">A LETTER FROM GOD · JANUARY 2027</p>
+        <h2 id="godsLetterTitle">사랑하는 내 자녀 <span class="recipient-blank">__________</span>에게</h2>
+        <div class="god-letter-body">
+          <p>아무에게도 말하지 못한 네 마음을<br>나는 다 알고 있단다.<br>네가 나를 잊고 지낸 날에도<br>나는 너를 잊은 적이 없단다.</p>
+          <p>너를 위해 내 아들을 아낌없이 내어 주었고,<br>그 안에서 천국의 열쇠를 이미 네게 주었다.<br>그러니 닫힌 문 앞에 홀로 서 있지 않아도 된단다.</p>
+          <p>1월, 너를 생각하며<br>예배와 말씀과 기도로 승리의 만찬을 차려 두었단다.<br>내가 이미 이룬 승리를<br>이 식탁에서 나와 함께 누리자.<br>이제 이 자리로 너를 초청한다.</p>
+          <p>처음이어도, 오랜만이어도 괜찮다.<br>늘 자리를 지키느라 지쳐 있어도 괜찮다.<br>아무것도 증명하지 않아도 된다.<br>무거운 짐을 진 그대로 오렴.</p>
+          <p>견고한 반석 위에 너를 세우고<br>언제나 너와 함께하마.</p>
+          <p>나는 이 자리에서 너를 기다리고 있단다.</p>
+        </div>
+        <div class="god-letter-signoff">너를 사랑하는 하나님 아버지가</div>
+        <p class="god-letter-scripture">(마태복음 16:16–19)</p>
+      </div>
+      <p class="god-letter-note">천천히 읽고, 이 초청에 마음으로 응답해 보세요.</p>
+      <button class="primary-button" id="continueFromGodLetter">나의 답장 쓰기 <span>→</span></button>
+      <button class="text-button back-button" data-back="welcome">← 초청장으로</button>
     </section>
 
     <section class="screen" id="screen-profile" aria-labelledby="profileTitle">
