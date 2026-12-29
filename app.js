@@ -63,7 +63,7 @@
     // Replace the still photograph with a photographic frame-by-frame envelope-opening GIF.
     $("envelopeScene").classList.add("is-opening");
     if (heroPhoto) {
-      heroPhoto.src = "assets/envelope-opening-full-letter.gif";
+      heroPhoto.src = "assets/envelope-opening-full-letter-upload.gif";
       heroPhoto.alt = "실물 편지봉투의 봉인이 풀리고 덮개가 열리며 편지가 드러나는 장면";
       heroPhoto.onerror = () => { heroPhoto.src = stillPhoto; };
     }
