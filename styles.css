@@ -135,3 +135,11 @@ button,input,select,textarea{font:inherit}button{-webkit-tap-highlight-color:tra
 @media(prefers-reduced-motion:reduce){
  .love-envelope-scene.is-opening,.love-envelope-scene.is-opening .hero-photo{animation:none;transition:none}
 }
+
+.revealed-god-letter{position:absolute;z-index:4;left:20%;top:8%;width:60%;height:80%;box-sizing:border-box;padding:5.2% 5.5% 4%;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(18px) scale(.97);background:linear-gradient(135deg,rgba(255,250,235,.97),rgba(246,235,213,.96));box-shadow:0 5px 20px rgba(55,37,17,.22),inset 0 0 0 1px rgba(159,129,83,.24);color:#55432d;font-family:'Gowun Batang',serif;text-align:left;transition:opacity 1.1s ease,transform 1.2s cubic-bezier(.2,.75,.2,1),visibility 1.1s}
+.revealed-god-letter h3{font-size:clamp(8px,1.65vw,14px);text-align:center;margin:0 0 3.2%;font-weight:700;letter-spacing:.02em}
+.revealed-god-letter p{font-size:clamp(5.5px,1.08vw,9px);line-height:1.68;margin:0 0 2.1%;letter-spacing:-.035em}
+.revealed-god-letter footer{text-align:right;font-size:clamp(5.5px,1.05vw,9px);line-height:1.5;margin-top:2%;font-weight:700}
+.revealed-god-letter footer small{display:block;font-size:.82em;font-weight:400}
+.love-envelope-scene.is-fully-revealed .revealed-god-letter{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+@media(max-width:520px){.revealed-god-letter{padding:5% 5% 3%;}.revealed-god-letter p{font-size:clamp(5px,1.35vw,7px);line-height:1.55;margin-bottom:1.8%;}}
