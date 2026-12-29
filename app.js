@@ -56,12 +56,12 @@
   const continueEnvelope = $("continueFromEnvelope");
   let envelopeOpened = false;
   function openPhysicalEnvelope() {
-    if (envelopeOpened || !envelopeObject) return;
+    if (envelopeOpened) return;
     envelopeOpened = true;
-    envelopeObject.classList.add("is-opening");
+    envelopeObject?.classList.add("is-opening");
     $("envelopeScene").classList.add("is-opening");
     $("envelopeHint").textContent = "초청장이 도착했습니다";
-    openSeal.disabled = true;
+    if (openSeal) openSeal.disabled = true;
     continueEnvelope.disabled = true;
     continueEnvelope.innerHTML = '초청장을 펼치는 중… <span>✦</span>';
     window.setTimeout(() => {
