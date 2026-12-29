@@ -63,7 +63,7 @@
     // Replace the still photograph with a photographic frame-by-frame envelope-opening GIF.
     $("envelopeScene").classList.add("is-opening");
     if (heroPhoto) {
-      heroPhoto.src = "assets/envelope-opening.gif";
+      heroPhoto.src = "assets/envelope-opening-full-letter.gif";
       heroPhoto.alt = "실물 편지봉투의 봉인이 풀리고 덮개가 열리며 편지가 드러나는 장면";
       heroPhoto.onerror = () => { heroPhoto.src = stillPhoto; };
     }
@@ -74,7 +74,9 @@
     window.setTimeout(() => {
       continueEnvelope.disabled = false;
       continueEnvelope.innerHTML = '하나님의 편지 읽기 <span>→</span>';
-    }, 2850);
+      $("envelopeHint").textContent = "초청장이 봉투 밖으로 모두 드러났습니다";
+      $("envelopeScene").classList.add("is-fully-revealed");
+    }, 5200);
   }
   openSeal?.addEventListener("click", openPhysicalEnvelope);
   $("envelopeScene")?.addEventListener("click", openPhysicalEnvelope);
