@@ -7,7 +7,7 @@ button,input,select,textarea{font:inherit}button{-webkit-tap-highlight-color:tra
 .app-shell:before{content:"";position:absolute;inset:12px;pointer-events:none;border:1px solid rgba(164,132,82,.32);z-index:-1}
 .ambient{position:absolute;inset:0;z-index:-1;opacity:.12;pointer-events:none;background-image:url('assets/invitation-stilllife.png');background-size:cover;background-position:center;mix-blend-mode:multiply}
 .topbar{display:flex;align-items:center;gap:18px;height:42px;margin-bottom:clamp(34px,6vw,62px);position:relative}
-.brand-mark{font:600 22px 'EB Garamond',serif;letter-spacing:-1.5px;color:#51402d;white-space:nowrap}.brand-mark span{color:var(--gold);font-size:13px;margin:0 4px;vertical-align:3px}
+.brand-mark{font:600 10px 'EB Garamond',serif;letter-spacing:2.2px;color:#6f5b3e;white-space:nowrap;text-transform:uppercase}
 .progress-wrap{display:flex;align-items:center;gap:13px;flex:1}.progress-track{height:2px;background:#dfd1b9;overflow:hidden;flex:1}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#9d7744,#dfc99d);transition:width .7s cubic-bezier(.2,.7,.2,1)}.progress-wrap>span{font:11px 'EB Garamond',serif;letter-spacing:1.5px;color:#806d53;min-width:88px;text-align:right}
 .screen{display:none;animation:pageIn .75s cubic-bezier(.2,.7,.2,1) both}.screen.active{display:block}@keyframes pageIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 .eyebrow{font:600 11px 'EB Garamond',serif;letter-spacing:2.8px;color:#9c7a49;margin:0 0 18px}
