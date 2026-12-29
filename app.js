@@ -16,6 +16,9 @@
   }
 
   function fillDepartments() {
+    // 그룹·순은 국을 선택하기 전에는 숨겨 두어 잘못된 필수 입력 상태를 방지합니다.
+    $("group").closest(".field").hidden = true;
+    $("smallGroup").closest(".field").hidden = true;
     const select = $("department");
     Object.keys(cfg.departmentGroups || {}).forEach((dept) => {
       const opt = document.createElement("option"); opt.value = dept; opt.textContent = dept; select.appendChild(opt);
