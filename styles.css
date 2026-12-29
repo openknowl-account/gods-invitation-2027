@@ -462,3 +462,35 @@ html,body{background:#e8ddca}
  .love-envelope{height:155px}.envelope-insert strong{font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){.love-envelope,.letter-shadow{animation:none!important}}
+
+/* Full editorial physical stationery redesign */
+.app-shell{max-width:760px;padding:30px clamp(22px,6vw,66px) 34px;background:linear-gradient(180deg,rgba(250,246,237,.97),rgba(244,234,216,.98));box-shadow:0 24px 90px #3b2b1d33}
+.app-shell:before{inset:14px;border-color:#a88a5b55}
+.hero-copy h1{font-size:clamp(58px,11vw,88px);color:#3f3022;letter-spacing:-3.5px}
+.hero-copy h1 em{color:#987344}.korean-title{font-size:24px;letter-spacing:4px}
+.hero-art.love-envelope-scene{height:clamp(390px,65vw,510px);margin:42px 0 30px;overflow:hidden;border:1px solid #ffffffb8;outline:1px solid #9d7d4f66;outline-offset:5px;background:#c9b89c;box-shadow:0 28px 70px #38271640}
+.photo-backdrop{position:absolute;inset:0;background-image:linear-gradient(0deg,#3a2b1d25,#fff8e510),url('https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1600&q=90');background-size:cover;background-position:center;filter:saturate(.7) sepia(.14);transform:scale(1.03)}
+.photo-vignette{position:absolute;inset:0;background:linear-gradient(90deg,#f5ead51c,transparent 25%,transparent 75%,#392b1d20),linear-gradient(0deg,#3c2b1b55,transparent 35%)}
+.scene-caption{position:absolute;z-index:4;top:22px;left:0;right:0;text-align:center;color:#fff8e9;text-shadow:0 2px 8px #332316;font:600 10px 'EB Garamond',serif;letter-spacing:3px}
+.physical-suite{position:absolute;inset:0;perspective:1200px}
+.physical-card{position:absolute;z-index:1;top:12%;left:50%;width:min(66%,390px);height:59%;transform:translateX(-50%) rotate(-3deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:25px 18px;color:#443426;background:linear-gradient(125deg,#fffdf6,#f1e5d0 70%,#e7d9c1);border:1px solid #d6c4a3;box-shadow:0 18px 35px #271d1352,inset 0 0 0 8px #ffffff66}
+.physical-card:before{content:"";position:absolute;inset:12px;border:1px solid #a4824e66}
+.card-kicker,.card-bottom{font:600 10px 'EB Garamond',serif;letter-spacing:3px;color:#957344}
+.physical-card strong{font:700 clamp(27px,5vw,42px) 'Gowun Batang',serif;line-height:1.4}
+.card-verse{font:14px 'Gowun Batang',serif;color:#766148}
+.physical-envelope{position:absolute;z-index:2;bottom:18%;left:50%;width:min(78%,460px);height:38%;transform:translateX(-50%) rotate(1.5deg);filter:drop-shadow(0 20px 18px #261c12a0)}
+.physical-envelope-back{position:absolute;inset:0;background:linear-gradient(145deg,#f0e3ca,#d7c19c 65%,#c9b18b)}
+.physical-envelope-flap{position:absolute;inset:0;background:linear-gradient(155deg,#f6e8cd,#d8c19a);clip-path:polygon(0 0,100% 0,50% 72%);filter:drop-shadow(0 6px 5px #5b452d66)}
+.physical-envelope-seal{position:absolute;z-index:4;left:50%;top:43%;width:58px;height:58px;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;color:#e9d9b8;background:radial-gradient(circle at 32% 25%,#75805a,#34452e 62%,#1e3022);border:3px solid #c5a66e;box-shadow:0 5px 12px #392b1d99,inset 0 0 0 3px #c9b47d66}
+.physical-envelope-seal:after{content:"";position:absolute;inset:7px;border:1px solid #d8c18b99;border-radius:50%}
+.envelope-thread{position:absolute;z-index:3;left:0;right:0;top:43%;height:1px;background:#a88d60;opacity:.65}
+.envelope-hint{position:absolute;z-index:5;bottom:16px;left:0;right:0;color:#fff8e9;text-align:center;text-shadow:0 2px 8px #302317;font-size:13px}
+.hero-art.love-envelope-scene:after{display:none}
+.primary-button{min-height:62px;background:linear-gradient(110deg,#344b34,#203927);box-shadow:0 12px 26px #2337243d}
+#screen-profile .form-card,#screen-letter .letter-paper,#screen-review .review-envelope{background:linear-gradient(135deg,#fffdf6,#f1e5d2);box-shadow:0 24px 65px #3b2b192b;border:1px solid #b1916277;clip-path:none}
+#screen-profile .form-card:before,#screen-letter .letter-paper:before{inset:12px;border:1px solid #aa895744}
+#screen-profile .field input,#screen-profile .field select{background:#fffdf8e6;border-color:#d7c5a7}
+#screen-letter .letter-paper{min-height:460px;padding:42px clamp(22px,5vw,42px) 26px}
+#screen-review .review-envelope{padding:22px;background:linear-gradient(145deg,#d7c4a2,#f0e5d1)}
+.review-letter{background:linear-gradient(145deg,#fffdf7,#f4eadb);box-shadow:0 8px 20px #6c53301c}
+@media(max-width:520px){.app-shell{padding:22px 20px 26px}.hero-art.love-envelope-scene{height:390px}.physical-card{width:75%;height:54%;top:13%}.physical-envelope{width:88%;height:34%;bottom:20%}.physical-envelope-seal{width:48px;height:48px}}
