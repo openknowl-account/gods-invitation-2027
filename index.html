@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4ead9">
+  <meta name="description" content="2027 KEYS TO HEAVEN · 하나님의 초청장에 믿음으로 답장합니다.">
+  <title>하나님의 초청장 | KEYS TO HEAVEN 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <div class="ambient"></div>
+    <header class="topbar">
+      <div class="brand-mark" aria-label="Keys to Heaven">K<span>✦</span>H</div>
+      <div class="progress-wrap" aria-label="진행 단계">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="progressText">WELCOME</span>
+      </div>
+    </header>
+
+    <section class="screen active" id="screen-welcome" aria-labelledby="welcomeTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">JANUARY 2027 · MATTHEW 16:19</p>
+        <h1 id="welcomeTitle">GOD'S<br><em>INVITATION</em></h1>
+        <p class="korean-title">하나님의 초청장</p>
+        <div class="gold-rule"></div>
+        <p class="invitation-verse">“내가 천국 열쇠를 네게 주리니”</p>
+        <p class="welcome-message">사랑하는 나의 자녀에게,<br>너를 예배의 자리로, 훈련의 자리로 초청한다.<br>이 초청에 너의 믿음으로 응답하겠니?</p>
+      </div>
+      <div class="hero-art" role="img" aria-label="따뜻한 햇살 아래 놓인 편지와 봉투, 열쇠"></div>
+      <button class="primary-button" data-next="profile">초청장 열어보기 <span>→</span></button>
+      <p class="micro-note">YOUR JOURNEY BEGINS WITH AN ANSWER</p>
+    </section>
+
+    <section class="screen" id="screen-profile" aria-labelledby="profileTitle">
+      <div class="section-heading">
+        <p class="eyebrow">YOUR RESPONSE · 01</p>
+        <h2 id="profileTitle">이 초청에 응답하는<br>당신은 누구인가요?</h2>
+        <p>답장을 보내는 당신의 이름과 소속을 알려주세요.</p>
+      </div>
+      <form id="profileForm" class="form-card">
+        <div class="field-row">
+          <label class="field grow"><span>이름 <small>Name</small></span><input id="name" name="name" autocomplete="name" maxlength="30" placeholder="이름을 입력해 주세요" required></label>
+          <label class="field year-field"><span>기수 <small>Year</small></span><input id="cohort" name="cohort" inputmode="numeric" maxlength="12" placeholder="기수" required></label>
+        </div>
+        <label class="field"><span>국 <small>Department</small></span><select id="department" name="department" required><option value="">국을 선택해 주세요</option></select></label>
+        <label class="field"><span>그룹 <small>Group</small></span><select id="group" name="group" required disabled><option value="">국을 먼저 선택해 주세요</option></select></label>
+        <label class="field"><span>순 <small>Small group</small></span><select id="smallGroup" name="smallGroup" required disabled><option value="">그룹을 먼저 선택해 주세요</option></select></label>
+        <p class="form-hint">입력한 소속 정보는 답장과 함께 안전하게 기록됩니다.</p>
+        <button class="primary-button" type="submit">다음 <span>→</span></button>
+      </form>
+      <button class="text-button back-button" data-back="welcome">← 처음으로</button>
+    </section>
+
+    <section class="screen" id="screen-letter" aria-labelledby="letterTitle">
+      <div class="section-heading">
+        <p class="eyebrow">YOUR LETTER · 02</p>
+        <h2 id="letterTitle">하나님께 드리는<br>믿음의 답장</h2>
+        <p>초청하신 하나님께 당신의 마음을 편지로 전해보세요.</p>
+      </div>
+      <div class="letter-paper">
+        <div class="letter-top-mark">✦</div>
+        <p class="letter-to">TO. 사랑하는 나의 하나님께</p>
+        <p class="letter-prompt">사랑하는 하나님,</p>
+        <p class="letter-guide">훈련과 예배의 자리로 불러주신 하나님께 드리고 싶은 고백과 기도, 믿음의 다짐을 자유롭게 적어주세요.</p>
+        <textarea id="faithLetter" maxlength="3000" placeholder="하나님께 저의 마음을 전합니다..." required></textarea>
+        <div class="letter-footer"><span id="charCount">0 / 3,000</span><span>From. <strong id="senderName">이름</strong></span></div>
+      </div>
+      <p class="privacy-note">작성한 답장은 제출 후 운영자가 확인할 수 있습니다.</p>
+      <button class="primary-button" id="reviewButton">답장 확인하기 <span>→</span></button>
+      <button class="text-button back-button" data-back="profile">← 소속 정보 수정</button>
+    </section>
+
+    <section class="screen" id="screen-review" aria-labelledby="reviewTitle">
+      <div class="section-heading">
+        <p class="eyebrow">ONE LAST LOOK · 03</p>
+        <h2 id="reviewTitle">당신의 답장을<br>보내기 전에</h2>
+        <p>하나님께 드리는 마음을 천천히 읽어보세요.</p>
+      </div>
+      <div class="review-envelope">
+        <div class="review-seal">✦</div>
+        <div class="review-letter">
+          <p class="letter-to">TO. 사랑하는 나의 하나님께</p>
+          <p class="review-body" id="reviewBody"></p>
+          <p class="review-from">From. <strong id="reviewSender"></strong></p>
+        </div>
+      </div>
+      <p class="privacy-note">제출하면 답장 내용이 응답 스프레드시트에 저장됩니다.</p>
+      <button class="primary-button" id="sendButton">하나님께 답장 보내기 <span>✉</span></button>
+      <button class="text-button back-button" data-back="letter">← 답장 수정하기</button>
+      <p class="error-message" id="submitError" role="alert"></p>
+    </section>
+
+    <section class="screen" id="screen-complete" aria-labelledby="completeTitle">
+      <p class="eyebrow">LETTER SENT · WITH FAITH</p>
+      <div class="sent-envelope" aria-hidden="true"><div class="envelope-back"></div><div class="envelope-letter"></div><div class="envelope-flap"></div><div class="wax-seal">✦</div></div>
+      <h2 id="completeTitle">당신의 답장이<br><em>전해졌습니다.</em></h2>
+      <p class="complete-message">하나님의 초청에 믿음으로 응답해 주셔서 감사합니다.<br>2027년, 예배와 훈련의 자리에서 함께 걸어가요.</p>
+      <p class="complete-verse">KEYS TO HEAVEN · MATTHEW 16:19</p>
+    </section>
+
+    <footer class="site-footer">KEYS TO HEAVEN <span>·</span> GOD'S INVITATION <span>·</span> 2027</footer>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
