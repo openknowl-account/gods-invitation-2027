@@ -339,3 +339,126 @@ html,body{background:#e8ddca}
   .hero-art.love-envelope-scene{height:260px}
   #screen-profile .form-card{padding:25px 17px 22px}
 }
+
+
+/* REAL PAPER ENVELOPE — CSS 3D construction, not a flat illustration */
+.app-shell:has(#screen-welcome.active){
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(255,255,255,.65),transparent 62%),
+    linear-gradient(125deg,#f4ead9 0%,#e9dcc7 52%,#f7efdf 100%);
+  color:#493a2b;
+}
+.app-shell:has(#screen-welcome.active):before{border-color:rgba(168,135,82,.28)}
+.app-shell:has(#screen-welcome.active) .brand-mark,
+.app-shell:has(#screen-welcome.active) .progress-wrap>span{color:#665039}
+.app-shell:has(#screen-welcome.active) .progress-track{background:#d8c8ad}
+.app-shell:has(#screen-welcome.active) .hero-copy h1{color:#493a2b}
+.app-shell:has(#screen-welcome.active) .hero-copy h1 em,
+.app-shell:has(#screen-welcome.active) .eyebrow{color:#a88752}
+.app-shell:has(#screen-welcome.active) .korean-title,
+.app-shell:has(#screen-welcome.active) .invitation-verse{color:#59452f}
+.app-shell:has(#screen-welcome.active) .welcome-message{color:#806b51}
+.app-shell:has(#screen-welcome.active) .micro-note,
+.app-shell:has(#screen-welcome.active) .site-footer{color:#9a8261}
+.app-shell:has(#screen-welcome.active) .primary-button{
+  background:linear-gradient(110deg,#526747,#344a35);color:#fffaf0;
+  border-color:#526747;box-shadow:0 9px 24px rgba(58,75,49,.2)
+}
+.love-envelope-scene{
+  height:clamp(310px,54vw,390px); margin:34px 0 25px;
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+  overflow:hidden; position:relative; isolation:isolate;
+  perspective:1400px;
+  background:
+    radial-gradient(ellipse at 50% 75%,rgba(133,105,67,.18),transparent 52%),
+    linear-gradient(145deg,#f8f0e2,#e7d8bf 58%,#f5ead8);
+  border:1px solid rgba(171,140,94,.36);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 18px 42px rgba(72,49,25,.13);
+}
+.love-envelope-scene:before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.2;pointer-events:none;
+  background-image:repeating-linear-gradient(0deg,rgba(117,91,57,.05) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,transparent 1px 5px);
+}
+.love-envelope-scene:after{
+  content:"";position:absolute;width:420px;height:220px;left:50%;bottom:-175px;
+  transform:translateX(-50%);border-radius:50%;background:rgba(118,91,55,.16);
+  filter:blur(34px);z-index:-1
+}
+.scene-caption{font:600 10px 'EB Garamond',serif;letter-spacing:3px;color:#9b7c4d;margin:23px 0 0}
+.envelope-stage{
+  position:relative;width:min(84%,390px);height:225px;margin:26px auto 0;
+  perspective:1300px;transform-style:preserve-3d;
+}
+.letter-shadow{
+  position:absolute;width:82%;height:28px;left:9%;bottom:7px;border-radius:50%;
+  background:rgba(76,55,31,.3);filter:blur(17px);
+  animation:paperShadow 5s ease-in-out infinite;
+}
+.love-envelope{
+  position:absolute;left:0;right:0;top:34px;margin:auto;width:100%;height:172px;
+  transform-style:preserve-3d;transform:rotateX(7deg) rotateZ(-1deg);
+  filter:drop-shadow(0 20px 15px rgba(73,52,29,.23));
+  animation:envelopeBreath 5s ease-in-out infinite;
+}
+.envelope-back{
+  position:absolute;inset:0;z-index:0;
+  background:linear-gradient(135deg,#d9c39e 0%,#f2e5cc 45%,#cdb58d 100%);
+  border:1px solid #bda47c;border-radius:3px;
+  box-shadow:inset 0 2px 5px rgba(255,255,255,.55),inset 0 -5px 12px rgba(111,83,47,.1);
+}
+.envelope-insert{
+  position:absolute;z-index:1;left:10%;top:-76px;width:80%;height:190px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  color:#665034;text-align:center;
+  background:linear-gradient(105deg,#fffdf6 0%,#f8f0e1 48%,#e9dcc4 100%);
+  border:1px solid #d8c6a5;
+  box-shadow:0 7px 18px rgba(76,56,32,.17),inset 0 0 0 5px rgba(255,255,255,.38);
+  transform:translateZ(-5px) translateY(0);
+  transition:transform 1.15s cubic-bezier(.2,.75,.2,1);
+}
+.envelope-insert:before{content:"";position:absolute;inset:9px;border:1px solid rgba(168,135,82,.35)}
+.envelope-insert span,.envelope-insert small{font:600 9px 'EB Garamond',serif;letter-spacing:2.5px;color:#9b7947}
+.envelope-insert strong{font:700 23px 'Gowun Batang',serif}
+.envelope-left,.envelope-right,.envelope-pocket,.envelope-flap{position:absolute;inset:0}
+.envelope-left{z-index:2;background:linear-gradient(110deg,#f0e2c8,#d8c29e);clip-path:polygon(0 0,52% 50%,0 100%);transform:translateZ(3px);filter:drop-shadow(2px 0 2px rgba(90,65,35,.12))}
+.envelope-right{z-index:2;background:linear-gradient(250deg,#d1b88e,#e7d6b7);clip-path:polygon(100% 0,48% 50%,100% 100%);transform:translateZ(3px)}
+.envelope-pocket{
+  z-index:3;clip-path:polygon(0 100%,0 0,50% 55%,100% 0,100% 100%);
+  background:linear-gradient(165deg,#ead9b8 0%,#dfcaa5 50%,#cdb58b 100%);
+  transform:translateZ(8px);
+  border-radius:2px;
+  filter:drop-shadow(0 -2px 2px rgba(255,255,255,.3));
+}
+.envelope-flap{
+  z-index:5;top:0;left:0;width:100%;height:100%;
+  clip-path:polygon(0 0,100% 0,50% 68%);
+  background:linear-gradient(160deg,#f7e9ce 0%,#e8d5b1 53%,#d6bd94 100%);
+  transform-origin:50% 0%;transform:rotateX(0deg) translateZ(12px);
+  backface-visibility:visible;
+  filter:drop-shadow(0 5px 4px rgba(88,65,36,.17));
+  transition:transform 1.05s cubic-bezier(.2,.7,.2,1);
+}
+.envelope-wax{
+  position:absolute;z-index:7;left:calc(50% - 22px);top:67px;width:44px;height:44px;
+  display:grid;place-items:center;border-radius:50%;
+  color:#eee2c6;font:18px Georgia,serif;
+  background:radial-gradient(circle at 32% 25%,#89936b 0%,#526345 42%,#2e432f 78%);
+  border:2px solid #c7a66c;
+  box-shadow:0 4px 9px rgba(58,42,24,.35),inset 0 0 0 2px rgba(226,205,160,.35),inset 0 3px 5px rgba(255,255,255,.22);
+  transform:translateZ(18px);transition:transform .5s,opacity .35s;
+}
+.envelope-wax:after{content:"";position:absolute;inset:5px;border:1px solid rgba(230,213,176,.6);border-radius:50%}
+.envelope-hint{position:relative;z-index:8;margin:14px 0 0;color:#796346;font:13px 'Gowun Batang',serif;letter-spacing:.2px}
+@keyframes envelopeBreath{0%,100%{transform:rotateX(7deg) rotateZ(-1deg) translateY(0)}50%{transform:rotateX(7deg) rotateZ(-1deg) translateY(-7px)}}
+@keyframes paperShadow{0%,100%{transform:scaleX(1);opacity:.7}50%{transform:scaleX(.86);opacity:.45}}
+.love-envelope-scene.is-opening .envelope-flap{transform:rotateX(178deg) translateZ(12px)}
+.love-envelope-scene.is-opening .envelope-wax{transform:translateZ(18px) scale(.15) rotate(30deg);opacity:0}
+.love-envelope-scene.is-opening .envelope-insert{transform:translateZ(35px) translateY(-115px) rotateX(-3deg)}
+.love-envelope-scene.is-opening .love-envelope{animation:none;transform:rotateX(7deg) rotateZ(-1deg) translateY(8px)}
+.love-envelope-scene.is-opening .envelope-hint{opacity:0;transition:opacity .2s}
+@media(max-width:480px){
+ .love-envelope-scene{height:330px}.envelope-stage{width:88%;height:215px}
+ .love-envelope{height:155px}.envelope-insert strong{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){.love-envelope,.letter-shadow{animation:none!important}}
