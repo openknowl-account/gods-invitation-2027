@@ -51,19 +51,29 @@
     small.disabled = !(cfg.departmentGroups?.[dept]?.[g] || []).length;
   });
 
-  document.querySelectorAll("[data-next]").forEach((b) => b.addEventListener("click", () => {
-    if (current === "welcome" && b.dataset.next === "profile") {
-      const scene = document.querySelector(".love-envelope-scene");
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (scene && !reduceMotion) {
-        b.disabled = true;
-        scene.classList.add("is-opening");
-        window.setTimeout(() => { scene.classList.remove("is-opening"); b.disabled = false; show("profile"); }, 2200);
-        return;
-      }
-    }
-    show(b.dataset.next);
-  }));
+  const envelopeObject = $("envelopeObject");
+  const openSeal = $("openSeal");
+  const continueEnvelope = $("continueFromEnvelope");
+  let envelopeOpened = false;
+  function openPhysicalEnvelope() {
+    if (envelopeOpened || !envelopeObject) return;
+    envelopeOpened = true;
+    envelopeObject.classList.add("is-opening");
+    $("envelopeScene").classList.add("is-opening");
+    $("envelopeHint").textContent = "초청장이 도착했습니다";
+    openSeal.disabled = true;
+    continueEnvelope.disabled = true;
+    continueEnvelope.innerHTML = '초청장을 펼치는 중… <span>✦</span>';
+    window.setTimeout(() => {
+      continueEnvelope.disabled = false;
+      continueEnvelope.innerHTML = '초청장 읽기 <span>→</span>';
+    }, 1650);
+  }
+  openSeal?.addEventListener("click", openPhysicalEnvelope);
+  continueEnvelope?.addEventListener("click", () => {
+    if (!envelopeOpened) { openPhysicalEnvelope(); return; }
+    show("profile");
+  });
   document.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", () => show(b.dataset.back)));
 
   $("profileForm").addEventListener("submit", (e) => {
