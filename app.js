@@ -58,18 +58,19 @@
   function openPhysicalEnvelope() {
     if (envelopeOpened) return;
     envelopeOpened = true;
-    envelopeObject?.classList.add("is-opening");
+    // The photographed envelope is the visual; do not draw a flat CSS envelope over it.
     $("envelopeScene").classList.add("is-opening");
-    $("envelopeHint").textContent = "초청장이 도착했습니다";
+    $("envelopeHint").textContent = "초청장이 모습을 드러냅니다";
     if (openSeal) openSeal.disabled = true;
     continueEnvelope.disabled = true;
-    continueEnvelope.innerHTML = '초청장을 펼치는 중… <span>✦</span>';
+    continueEnvelope.innerHTML = '봉투를 여는 중… <span>✦</span>';
     window.setTimeout(() => {
       continueEnvelope.disabled = false;
-      continueEnvelope.innerHTML = '초청장 읽기 <span>→</span>';
-    }, 1650);
+      continueEnvelope.innerHTML = '하나님의 편지 읽기 <span>→</span>';
+    }, 2850);
   }
   openSeal?.addEventListener("click", openPhysicalEnvelope);
+  $("envelopeScene")?.addEventListener("click", openPhysicalEnvelope);
   continueEnvelope?.addEventListener("click", () => {
     if (!envelopeOpened) { openPhysicalEnvelope(); return; }
     show("gods-letter");
