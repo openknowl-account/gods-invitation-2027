@@ -33,8 +33,16 @@
     small.innerHTML = '<option value="">그룹을 먼저 선택해 주세요</option>';
     small.disabled = true;
     const groups = cfg.departmentGroups?.[dept] || {};
+    const hasGroups = Object.keys(groups).length > 0;
+    const groupField = group.closest(".field");
+    const smallField = small.closest(".field");
+    groupField.hidden = !hasGroups;
+    smallField.hidden = !hasGroups;
+    group.required = hasGroups;
+    small.required = hasGroups;
     Object.keys(groups).forEach((g) => { const o = document.createElement("option"); o.value = g; o.textContent = g; group.appendChild(o); });
-    group.disabled = !Object.keys(groups).length;
+    group.disabled = !hasGroups;
+    small.disabled = true;
   });
   $("group").addEventListener("change", (e) => {
     const dept = $("department").value, g = e.target.value, small = $("smallGroup");
