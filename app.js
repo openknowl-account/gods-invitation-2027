@@ -51,39 +51,7 @@
     small.disabled = !(cfg.departmentGroups?.[dept]?.[g] || []).length;
   });
 
-  const envelopeObject = $("envelopeObject");
-  const heroPhoto = document.querySelector("#envelopeScene .hero-photo");
-  const stillPhoto = heroPhoto?.getAttribute("src") || "assets/invitation-stilllife.png";
-  const openSeal = $("openSeal");
-  const continueEnvelope = $("continueFromEnvelope");
-  let envelopeOpened = false;
-  function openPhysicalEnvelope() {
-    if (envelopeOpened) return;
-    envelopeOpened = true;
-    // Replace the still photograph with a photographic frame-by-frame envelope-opening GIF.
-    $("envelopeScene").classList.add("is-opening");
-    if (heroPhoto) {
-      heroPhoto.src = "assets/envelope-opening-full-letter-upload.gif";
-      heroPhoto.alt = "실물 편지봉투의 봉인이 풀리고 덮개가 열리며 편지가 드러나는 장면";
-      heroPhoto.onerror = () => { heroPhoto.src = stillPhoto; };
-    }
-    $("envelopeHint").textContent = "초청장이 모습을 드러냅니다";
-    if (openSeal) openSeal.disabled = true;
-    continueEnvelope.disabled = true;
-    continueEnvelope.innerHTML = '봉투를 여는 중… <span>✦</span>';
-    window.setTimeout(() => {
-      continueEnvelope.disabled = false;
-      continueEnvelope.innerHTML = '하나님의 편지 읽기 <span>→</span>';
-      $("envelopeHint").textContent = "초청장이 봉투 밖으로 모두 드러났습니다";
-      $("envelopeScene").classList.add("is-fully-revealed");
-    }, 5200);
-  }
-  openSeal?.addEventListener("click", openPhysicalEnvelope);
-  $("envelopeScene")?.addEventListener("click", openPhysicalEnvelope);
-  continueEnvelope?.addEventListener("click", () => {
-    if (!envelopeOpened) { openPhysicalEnvelope(); return; }
-    show("gods-letter");
-  });
+  $("continueFromEnvelope")?.addEventListener("click", () => show("gods-letter"));
   $("continueFromGodLetter")?.addEventListener("click", () => show("profile"));
   document.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", () => show(b.dataset.back)));
 
