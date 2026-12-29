@@ -244,3 +244,98 @@ button { -webkit-tap-highlight-color: transparent; }
 @keyframes sealClose{0%{transform:rotateX(180deg)}100%{transform:rotateX(0)}}
 @keyframes sealStamp{0%{opacity:0;transform:scale(1.8)}75%{opacity:1;transform:scale(.88)}100%{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.love-envelope-scene *,.sent-envelope *{animation:none!important;transition:none!important}}
+
+
+/* 2027 visual refinement — approved direction: Interactive Love Letter (#2) */
+:root{
+  --ink:#493a2b;--ink-soft:#715c45;--muted:#98836a;
+  --gold:#a88752;--gold-light:#d8c49f;--paper:#f5eddf;
+  --paper-light:#fffaf0;--line:#d8c8ad;--green:#354a35;--green-deep:#263b2d;
+}
+html,body{background:#e8ddca}
+.app-shell{
+  max-width:760px;
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(255,255,255,.72),transparent 35%),
+    radial-gradient(ellipse at 88% 82%,rgba(205,181,143,.18),transparent 42%),
+    repeating-linear-gradient(0deg,rgba(145,113,69,.018) 0 1px,transparent 1px 4px),
+    linear-gradient(135deg,#fbf5e9,#f0e5d2);
+  color:var(--ink);
+}
+.app-shell:before{inset:14px;border:1px solid rgba(166,135,88,.24)}
+.app-shell:after{display:none}
+.app-shell:has(#screen-welcome.active){
+  background:
+    radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.82),transparent 55%),
+    repeating-linear-gradient(0deg,rgba(145,113,69,.018) 0 1px,transparent 1px 4px),
+    linear-gradient(135deg,#fbf5e9,#efe3cf);
+  color:var(--ink);
+}
+.app-shell:has(#screen-welcome.active):before{border-color:rgba(166,135,88,.25)}
+.app-shell:has(#screen-welcome.active) .brand-mark,
+.app-shell:has(#screen-welcome.active) .progress-wrap>span{color:#66513a}
+.app-shell:has(#screen-welcome.active) .progress-track{background:#dfd1ba}
+.app-shell:has(#screen-welcome.active) .hero-copy h1{color:#493727}
+.app-shell:has(#screen-welcome.active) .hero-copy h1 em,
+.app-shell:has(#screen-welcome.active) .eyebrow{color:#a17c47}
+.app-shell:has(#screen-welcome.active) .korean-title,
+.app-shell:has(#screen-welcome.active) .invitation-verse{color:#594832}
+.app-shell:has(#screen-welcome.active) .welcome-message{color:#79664f}
+.app-shell:has(#screen-welcome.active) .micro-note,
+.app-shell:has(#screen-welcome.active) .site-footer{color:#a28a69}
+.app-shell:has(#screen-welcome.active) .primary-button{
+  background:linear-gradient(110deg,#40583d,#2f4734);
+  color:#fff9ed;border-color:#52694b;
+  box-shadow:0 9px 24px rgba(63,75,48,.18)
+}
+.app-shell:has(#screen-welcome.active) .primary-button span{color:#e6d1a7}
+.hero-copy{padding-top:10px}
+.hero-copy h1{font-size:clamp(52px,10vw,74px);letter-spacing:-2.6px;line-height:.9}
+.korean-title{font-size:23px;letter-spacing:2px}
+.hero-art.love-envelope-scene{
+  height:clamp(270px,47vw,360px);margin:34px 0 25px;
+  border:0;outline:1px solid rgba(166,135,88,.32);outline-offset:5px;
+  background:
+    linear-gradient(0deg,rgba(62,48,29,.06),rgba(255,255,255,.02)),
+    url('assets/invitation.svg') center 52%/cover no-repeat,
+    #e9dcc5;
+  box-shadow:0 18px 44px rgba(70,49,27,.17);
+}
+.hero-art.love-envelope-scene:after{inset:8px;border:1px solid rgba(255,250,239,.65)}
+.hero-art .scene-caption,.hero-art .love-envelope,.hero-art .envelope-hint{display:none}
+#screen-profile .section-heading h2{font-size:clamp(29px,5vw,38px)}
+#screen-profile .form-card{
+  padding:30px clamp(20px,5vw,38px) 27px;
+  border:0;
+  background:
+    radial-gradient(ellipse at 15% 8%,rgba(255,255,255,.92),transparent 48%),
+    repeating-linear-gradient(0deg,rgba(145,113,69,.025) 0 1px,transparent 1px 5px),
+    linear-gradient(145deg,#fffaf0,#f3e8d6);
+  box-shadow:0 22px 55px rgba(49,39,25,.16);
+  clip-path:polygon(0 1%,2% .5%,4% 1%,7% .4%,10% 1%,14% .5%,18% 1%,22% .4%,26% 1%,30% .5%,34% 1%,38% .4%,42% 1%,46% .5%,50% 1%,54% .4%,58% 1%,62% .5%,66% 1%,70% .4%,74% 1%,78% .5%,82% 1%,86% .4%,90% 1%,94% .5%,98% 1%,100% .5%,99.5% 8%,100% 16%,99.5% 24%,100% 32%,99.5% 40%,100% 48%,99.5% 56%,100% 64%,99.5% 72%,100% 80%,99.5% 88%,100% 99%,96% 99.5%,92% 99%,88% 99.5%,84% 99%,80% 99.5%,76% 99%,72% 99.5%,68% 99%,64% 99.5%,60% 99%,56% 99.5%,52% 99%,48% 99.5%,44% 99%,40% 99.5%,36% 99%,32% 99.5%,28% 99%,24% 99.5%,20% 99%,16% 99.5%,12% 99%,8% 99.5%,4% 99%,0 99.5%,.5% 92%,0 84%,.5% 76%,0 68%,.5% 60%,0 52%,.5% 44%,0 36%,.5% 28%,0 20%,.5% 12%);
+}
+#screen-profile .form-card:before{inset:12px;border:1px solid rgba(180,150,105,.27)}
+#screen-profile .field input,#screen-profile .field select{
+  background:rgba(255,253,248,.84);border-color:#d8c7aa;height:52px
+}
+#screen-profile .field>span{font-size:14px}
+#screen-profile .form-hint{font-size:11px}
+#screen-profile .section-heading{margin-bottom:25px}
+#screen-profile .back-button{margin-top:20px}
+#screen-letter .letter-paper{
+  background:
+    repeating-linear-gradient(to bottom,transparent 0 31px,rgba(181,151,111,.12) 32px),
+    linear-gradient(145deg,#fffaf0,#f4ead9);
+  border:1px solid #d7c5a7;
+  box-shadow:0 20px 48px rgba(70,49,27,.14);
+}
+#screen-review .review-envelope{
+  background:linear-gradient(145deg,#e8dbc4,#d9c5a2);
+  border:1px solid #cdb58e;
+}
+#screen-complete .sent-envelope{filter:drop-shadow(0 16px 18px rgba(70,49,27,.2))}
+@media(max-width:520px){
+  .app-shell{padding:22px 22px 25px}
+  .hero-art.love-envelope-scene{height:260px}
+  #screen-profile .form-card{padding:25px 17px 22px}
+}
