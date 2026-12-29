@@ -58,7 +58,7 @@
       if (scene && !reduceMotion) {
         b.disabled = true;
         scene.classList.add("is-opening");
-        window.setTimeout(() => { scene.classList.remove("is-opening"); b.disabled = false; show("profile"); }, 850);
+        window.setTimeout(() => { scene.classList.remove("is-opening"); b.disabled = false; show("profile"); }, 1350);
         return;
       }
     }
