@@ -143,3 +143,39 @@ button,input,select,textarea{font:inherit}button{-webkit-tap-highlight-color:tra
 .revealed-god-letter footer small{display:block;font-size:.82em;font-weight:400}
 .love-envelope-scene.is-fully-revealed .revealed-god-letter{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
 @media(max-width:520px){.revealed-god-letter{padding:5% 5% 3%;}.revealed-god-letter p{font-size:clamp(5px,1.35vw,7px);line-height:1.55;margin-bottom:1.8%;}}
+
+
+/* 2027 printed invitation: tactile, dimensional paper composition */
+#screen-gods-letter{perspective:1500px;padding:5px 0 0}
+.printed-invitation{position:relative;overflow:hidden;background:#f8f4ec;border:1px solid #b8a99a;box-shadow:0 34px 70px rgba(35,18,15,.28),0 8px 18px rgba(35,18,15,.14),inset 0 0 0 5px rgba(255,255,255,.65);transform:rotateX(1.2deg) rotateZ(-.18deg);transform-style:preserve-3d;animation:invitationRise 1.05s cubic-bezier(.18,.72,.18,1) both}
+.printed-invitation:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;opacity:.18;background:repeating-linear-gradient(0deg,rgba(80,55,38,.025) 0 1px,transparent 1px 4px);mix-blend-mode:multiply}
+@keyframes invitationRise{from{opacity:0;transform:translateY(24px) rotateX(5deg) rotateZ(-.5deg) scale(.985)}to{opacity:1;transform:translateY(0) rotateX(1.2deg) rotateZ(-.18deg) scale(1)}}
+.invitation-message-panel{position:relative;min-height:260px;padding:35px 24px 30px;text-align:center;color:#e5d8d0;background:radial-gradient(ellipse at 50% -15%,#49231e,#321713 72%);box-shadow:inset 0 1px rgba(255,255,255,.12),inset 0 -12px 24px rgba(0,0,0,.13)}
+.invitation-message-panel:after{content:"";position:absolute;inset:10px;border:1px solid rgba(225,207,193,.3);pointer-events:none}
+.invitation-overline{font:10px 'EB Garamond',serif;letter-spacing:3px;color:#bca99d;margin:0 0 17px}
+.invitation-message-panel h2{font:700 clamp(16px,3vw,21px)/1.7 'Gowun Batang',serif;margin:0 0 15px;color:#e6d8d0}
+.recipient-blank{display:inline-block;min-width:72px;border-bottom:1px solid #a48b7e;color:transparent}
+.invitation-message-panel>p:not(.invitation-overline):not(.invitation-signoff){font:clamp(11px,2vw,13px)/2.05 'Gowun Batang',serif;color:#d2c1b8;margin:0}
+.invitation-signoff{font:700 14px 'Gowun Batang',serif;color:#e9ddd4;margin:19px 0 6px}
+.invitation-message-panel small{font:10px 'EB Garamond',serif;letter-spacing:1px;color:#bba79a}
+.invitation-schedule-panel{padding:24px clamp(13px,3.5vw,27px);background:linear-gradient(135deg,#fffefa,#f3eee5 48%,#fffdf8);box-shadow:inset 0 12px 20px rgba(63,39,26,.06),inset 0 -10px 18px rgba(63,39,26,.05)}
+.ornament-frame{position:relative;padding:12px 7px 15px;border:1px solid #8e796d;outline:1px solid rgba(142,121,109,.35);outline-offset:4px}
+.ornament-frame:before,.ornament-frame:after{content:"❧";position:absolute;color:#8a756a;font:25px Georgia,serif;top:-14px;left:-7px;background:#f8f5ee;padding:0 3px}
+.ornament-frame:after{left:auto;right:-7px;transform:scaleX(-1)}
+.schedule-heading{text-align:center;font:700 clamp(10px,2vw,13px) 'Gowun Batang',serif;color:#4c342e;margin:5px 0 10px}
+.schedule-heading span{font-weight:400}
+.schedule-heading.second{margin-top:28px}
+.week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin:0 0 3px;background:#3a1b17;border-radius:6px;overflow:hidden}
+.week-days span{text-align:center;padding:7px 1px;color:#f2e8dd;font:clamp(7px,1.5vw,10px) 'Gowun Batang',serif;white-space:nowrap}
+.schedule-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:3px 0 0}
+.schedule-pill{display:flex;align-items:center;justify-content:center;min-height:32px;padding:5px 3px;text-align:center;border-radius:7px;font:clamp(8px,1.65vw,11px)/1.5 'Gowun Batang',serif;box-shadow:0 2px 3px rgba(54,30,24,.12),inset 0 1px rgba(255,255,255,.35)}
+.schedule-pill.light{background:linear-gradient(145deg,#f8f3eb,#e9e0d5);border:1px solid #8e7c70;color:#4b3931}
+.schedule-pill.dark{background:linear-gradient(145deg,#542a24,#351813);border:1px solid #4a251f;color:#e9ded4}
+.schedule-pill.span-6{grid-column:span 6}.schedule-pill.span-3{grid-column:span 3}.schedule-pill.span-2{grid-column:span 2}
+.invitation-reply-panel{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#e5d8d0;background:linear-gradient(145deg,#3d1d18,#2d1411);box-shadow:inset 0 1px rgba(255,255,255,.1)}
+.invitation-reply-panel p{font:16px 'Gowun Batang',serif;letter-spacing:1px;margin:0}
+.reply-seal{width:54px;height:54px;display:grid;place-items:center;border-radius:50%;color:#f4e8d8;font-size:24px;background:radial-gradient(circle at 32% 25%,#75443a,#321713 72%);border:1px solid #a8897b;box-shadow:0 5px 12px rgba(0,0,0,.28),inset 0 0 0 4px rgba(231,211,194,.12)}
+.invitation-reply-panel small{font:10px 'Gowun Batang',serif;color:#bba79a}
+#screen-gods-letter .god-letter-note{margin:22px 0 17px}
+@media(max-width:520px){.invitation-message-panel{padding:30px 17px 25px;min-height:245px}.invitation-schedule-panel{padding:19px 11px}.ornament-frame{padding-left:5px;padding-right:5px}.schedule-pill{min-height:29px;padding:4px 2px}.invitation-reply-panel{min-height:155px}}
+@media(prefers-reduced-motion:reduce){.printed-invitation{animation:none}}
