@@ -179,3 +179,20 @@ button,input,select,textarea{font:inherit}button{-webkit-tap-highlight-color:tra
 #screen-gods-letter .god-letter-note{margin:22px 0 17px}
 @media(max-width:520px){.invitation-message-panel{padding:30px 17px 25px;min-height:245px}.invitation-schedule-panel{padding:19px 11px}.ornament-frame{padding-left:5px;padding-right:5px}.schedule-pill{min-height:29px;padding:4px 2px}.invitation-reply-panel{min-height:155px}}
 @media(prefers-reduced-motion:reduce){.printed-invitation{animation:none}}
+
+
+/* Warm linen invitation atmosphere inspired by the approved reference */
+html{background:#d8c8ad}
+body{background-color:#d9c9af;background-image:radial-gradient(ellipse at 12% 8%,rgba(255,248,230,.65),transparent 38%),radial-gradient(ellipse at 88% 85%,rgba(112,79,47,.16),transparent 42%),repeating-linear-gradient(8deg,rgba(96,72,48,.025) 0 1px,transparent 1px 5px),linear-gradient(135deg,#c9b99e,#eee1c9 45%,#c7b596);background-attachment:fixed}
+.app-shell{background:linear-gradient(135deg,rgba(250,245,234,.97),rgba(241,231,212,.96));border:1px solid rgba(255,250,238,.85);box-shadow:0 24px 90px rgba(57,39,22,.28)}
+.ambient{opacity:.08;background-image:radial-gradient(ellipse at 15% 10%,#fff 0,transparent 45%),repeating-linear-gradient(0deg,rgba(80,55,38,.04) 0 1px,transparent 1px 4px)}
+.hero-copy{padding-top:8px}
+.hero-copy h1{color:#49251e}
+.hero-copy h1 em{color:#754337}
+.korean-title{color:#512b23}
+.hero-art{border:8px solid #f8f1e4;outline:1px solid rgba(131,99,64,.45);box-shadow:0 22px 55px rgba(57,39,22,.27),0 3px 8px rgba(57,39,22,.12)}
+.hero-photo{filter:saturate(.86) sepia(.08) contrast(1.02)}
+.scene-caption{color:#684b37}
+.primary-button{background:linear-gradient(110deg,#3d563c,#263d2c);border-color:#263d2c;box-shadow:0 12px 28px rgba(38,61,44,.22),inset 0 1px rgba(255,255,255,.17)}
+.invitation-reply-panel{display:none!important}
+@media(max-width:600px){.app-shell{margin:0 auto;min-height:100vh;padding-top:20px;border-left:0;border-right:0}.hero-art{margin-top:30px}}
