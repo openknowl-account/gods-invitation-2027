@@ -328,3 +328,70 @@ body{
  background-position:center;
  background-size:cover;
 }
+
+
+/* FINAL VISUAL CLEANUP — one coherent stationery system, no legacy image layers */
+html, body { background-color:#d8c8b0; }
+body {
+  background-image:
+    radial-gradient(ellipse at 18% 10%, rgba(255,250,238,.58), transparent 38%),
+    radial-gradient(ellipse at 84% 88%, rgba(103,74,45,.12), transparent 42%),
+    repeating-linear-gradient(12deg, rgba(92,68,44,.025) 0 1px, transparent 1px 5px),
+    linear-gradient(135deg,#cbbb9f,#e8dcc6 48%,#c9b99e) !important;
+  background-attachment:fixed;
+  background-size:auto;
+}
+.ambient { display:none !important; background:none !important; }
+.app-shell {
+  width:min(100% - 48px, 760px);
+  max-width:760px;
+  margin:22px auto;
+  padding:26px clamp(22px,5vw,54px) 34px;
+  background:rgba(249,245,236,.965);
+  border:1px solid rgba(255,252,243,.9);
+  box-shadow:0 22px 72px rgba(53,37,22,.2);
+}
+.app-shell:before { inset:11px; border-color:rgba(151,116,75,.22); }
+#screen-welcome .cover-photo-frame {
+  width:min(100%,520px);
+  aspect-ratio:1.16 / 1;
+  margin:25px auto 22px;
+  border:8px solid #fbf5e9;
+  background:#e7dac4;
+  box-shadow:0 22px 48px rgba(55,37,20,.2),0 3px 8px rgba(55,37,20,.1);
+}
+#screen-welcome .cover-photo-frame .hero-photo {
+  object-fit:cover;
+  object-position:center 43%;
+  transform:none;
+}
+#screen-welcome .cover-photo-shade,
+#screen-welcome .cover-caption { display:none !important; }
+#screen-welcome .welcome-message { margin:0 auto 20px; }
+#continueFromEnvelope { max-width:520px; }
+.opened-invitation {
+  transform:none;
+  border-radius:2px;
+  box-shadow:0 22px 55px rgba(53,37,22,.16);
+}
+.letter-message {
+  background-color:#351a16;
+  background-image:linear-gradient(145deg,#4a2821,#321713) !important;
+}
+.schedule-paper {
+  background-color:#f8f3ea;
+  background-image:linear-gradient(135deg,#fffdf8,#f0e9dd) !important;
+}
+.form-card, .letter-paper {
+  background-color:#fbf7ee;
+  background-image:linear-gradient(135deg,#fffdf7,#f1e8d8) !important;
+}
+#screen-profile .form-card { background-image:linear-gradient(135deg,#fffdf7,#f1e8d8) !important; }
+#screen-review .review-envelope {
+  background-color:#e9dfd0;
+  background-image:linear-gradient(145deg,#eee4d5,#d7c4a8) !important;
+}
+@media (max-width:600px) {
+  .app-shell { width:100%; margin:0 auto; padding:18px 16px 26px; }
+  #screen-welcome .cover-photo-frame { width:100%; aspect-ratio:1.05 / 1; }
+}
