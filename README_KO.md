@@ -4,8 +4,8 @@
 
 ## 포함 파일
 - `index.html`, `styles.css`, `app.js`: 모바일 우선 웹페이지
-- `assets/invitation.svg`: 편지·봉투·열쇠 콘셉트의 배경 일러스트
-- `config.js`: 실제 국·그룹·순 목록 및 Apps Script 웹 앱 URL 설정
+- `assets/*.webp`: 글자가 없는 질감·소품 이미지 (종이, 린넨, 인장, 올리브, 열쇠)
+- `config.js`: 실제 국·그룹·순 목록, Apps Script 웹 앱 URL, 1·2주차 일정표 설정
 - `Code.gs`: 전달받은 Google 스프레드시트에 응답을 저장하는 Apps Script 코드
 
 ## 이미 반영된 설정

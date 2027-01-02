@@ -8,11 +8,12 @@
 
   function show(name) {
     current = name;
+    document.body.dataset.screen = name;
     screens.forEach((s) => $("screen-" + s).classList.toggle("active", s === name));
     const pct = ({ welcome: 0, "gods-letter": 20, profile: 40, letter: 68, review: 88, complete: 100 })[name];
     $("progressFill").style.width = pct + "%";
     $("progressText").textContent = stepLabels[name];
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   }
 
   function fillDepartments() {
@@ -28,6 +29,30 @@
     }
   }
   fillDepartments();
+
+  // 일정표: config.js의 INVITATION_SCHEDULE로 PC용 주간표와 모바일용 날짜별 목록을 함께 만듭니다.
+  function renderSchedule() {
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    (window.INVITATION_SCHEDULE || []).forEach((week) => {
+      const box = el("section", "week"), h = el("h3", "", week.title);
+      h.appendChild(el("span", "", week.subtitle)); box.appendChild(h);
+      const grid = el("div", "grid"), days = el("div", "days"), list = el("ol", "agenda");
+      week.days.forEach((d) => days.appendChild(el("span", "", d)));
+      grid.appendChild(days);
+      week.items.forEach(([row, from, to, tone, text]) => {
+        const p = el("div", "pill " + tone, text);
+        p.style.gridRow = row + 1; p.style.gridColumn = from + " / " + (to + 1); grid.appendChild(p);
+      });
+      week.days.forEach((d, i) => {
+        const li = el("li"), [date, name] = d.split(" "), t = el("time", "", date), pills = el("div");
+        t.appendChild(el("small", "", name));
+        week.items.filter(([, from, to]) => i + 1 >= from && i + 1 <= to).forEach(([, , , tone, text]) => pills.appendChild(el("span", "pill " + tone, text)));
+        li.append(t, pills); list.appendChild(li);
+      });
+      box.append(grid, list); $("schedule").appendChild(box);
+    });
+  }
+  renderSchedule();
 
   $("department").addEventListener("change", (e) => {
     const dept = e.target.value;
@@ -62,9 +87,10 @@
     button.textContent = "초청장을 여는 중...";
     window.setTimeout(() => {
       show("gods-letter");
+      cover?.classList.remove("is-opening");
       button.disabled = false;
       button.innerHTML = '초청장 열어보기 <span>→</span>';
-    }, 1450);
+    }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1800);
   });
   $("continueFromGodLetter")?.addEventListener("click", () => show("profile"));
   document.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", () => show(b.dataset.back)));
