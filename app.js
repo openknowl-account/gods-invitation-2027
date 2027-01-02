@@ -54,7 +54,18 @@
     small.disabled = !(cfg.departmentGroups?.[dept]?.[g] || []).length;
   });
 
-  $("continueFromEnvelope")?.addEventListener("click", () => show("gods-letter"));
+  $("continueFromEnvelope")?.addEventListener("click", () => {
+    const cover = $("envelopeScene");
+    cover?.classList.add("is-opening");
+    const button = $("continueFromEnvelope");
+    button.disabled = true;
+    button.textContent = "초청장을 여는 중...";
+    window.setTimeout(() => {
+      show("gods-letter");
+      button.disabled = false;
+      button.innerHTML = '초청장 열어보기 <span>→</span>';
+    }, 1450);
+  });
   $("continueFromGodLetter")?.addEventListener("click", () => show("profile"));
   document.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", () => show(b.dataset.back)));
 
