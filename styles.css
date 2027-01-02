@@ -282,3 +282,49 @@ body{
  .letter-message{padding:28px 16px}.letter-message>p:not(.letter-eyebrow):not(.letter-signoff){font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.cover-photo-frame.is-opening,.opened-invitation{animation:none}.cover-photo-frame .hero-photo{transition:none}}
+
+
+/* Individual uploaded design assets: connect each visual to its matching screen */
+body{
+ background-image:
+ linear-gradient(rgba(47,31,20,.10),rgba(47,31,20,.10)),
+ url("assets/04_reply_background.png");
+ background-position:center;
+ background-size:cover;
+ background-attachment:fixed;
+}
+.letter-message{
+ background-image:
+ linear-gradient(rgba(49,22,17,.84),rgba(49,22,17,.88)),
+ url("assets/02_invitation_letter.png");
+ background-position:center;
+ background-size:cover;
+}
+.schedule-paper{
+ background-image:
+ linear-gradient(rgba(250,246,237,.84),rgba(250,246,237,.84)),
+ url("assets/03_training_schedule.png");
+ background-position:center;
+ background-size:cover;
+}
+.letter-paper{
+ background-image:
+ linear-gradient(rgba(255,251,241,.84),rgba(248,239,222,.88)),
+ url("assets/04_reply_background.png");
+ background-position:center;
+ background-size:cover;
+}
+#screen-profile .form-card{
+ background-image:
+ linear-gradient(rgba(255,252,243,.88),rgba(241,229,207,.90)),
+ url("assets/04_reply_background.png");
+ background-position:center;
+ background-size:cover;
+}
+#screen-review .review-envelope{
+ background-image:
+ linear-gradient(rgba(232,216,185,.82),rgba(207,183,141,.86)),
+ url("assets/04_reply_background.png");
+ background-position:center;
+ background-size:cover;
+}
